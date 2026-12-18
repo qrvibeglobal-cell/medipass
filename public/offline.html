@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1478D4">
+  <title>MediPass - Offline</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: #F4F8FC;
+      color: #172B4D;
+      font-family: Arial, sans-serif;
+      text-align: center;
+    }
+    .card {
+      width: 100%;
+      max-width: 380px;
+      padding: 36px 24px;
+      border: 1px solid #E0EAF5;
+      border-radius: 24px;
+      background: #FFFFFF;
+    }
+    .logo {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 20px;
+      display: grid;
+      place-items: center;
+      border-radius: 20px;
+      background: #1478D4;
+      color: #FFFFFF;
+      font-size: 34px;
+      font-weight: bold;
+    }
+    h1 { margin: 0 0 12px; font-size: 25px; }
+    p { color: #61738A; font-size: 14px; line-height: 1.7; }
+    button {
+      width: 100%;
+      margin-top: 20px;
+      padding: 14px;
+      border: 0;
+      border-radius: 12px;
+      background: #1478D4;
+      color: white;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .disclaimer { margin-top: 25px; font-size: 10px; color: #8A99AA; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="logo">M+</div>
+    <h1>You're offline</h1>
+    <p>MediPass needs an internet connection to load your medication records. Please reconnect and try again.</p>
+    <button onclick="window.location.href='/'">Try Again</button>
+    <p class="disclaimer">Disclaimer: MediPass is a personal medication log tool and does not provide medical advice, diagnosis, or treatment.</p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "id": "/",
+  "name": "MediPass - Digital Medication Passport",
+  "short_name": "MediPass",
+  "description": "Your personal digital medication record.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "portrait",
+  "background_color": "#F4F8FC",
+  "theme_color": "#1478D4",
+  "icons": [
+    {
+      "src": "/icons/medipass.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
