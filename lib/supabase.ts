@@ -28,6 +28,7 @@ export interface GuestSession {
   user: User;
   guestCode: string;
   createdNewAccount: boolean;
+  recoveryLinked: boolean;
 }
 
 function normalizeGuestCode(code: string): string {
@@ -62,6 +63,43 @@ async function createOrUpdateProfile(userId: string): Promise<void> {
   }
 }
 
+/**
+ * Link a Supabase anonymous account to a deterministic, synthetic
+ * email/password identity derived from the recovery UUID.
+ * No real email address is requested or stored.
+ *
+ * Supabase Email confirmation must be disabled for this prototype.
+ */
+async function linkAnonymousAccount(
+  guestCode: string
+): Promise<User> {
+  const { data, error } = await supabase.auth.updateUser({
+    email: createSyntheticEmail(guestCode),
+    password: guestCode,
+    data: {
+      account_type: "medipass_guest"
+    }
+  });
+
+  if (error || !data.user) {
+    throw new Error(
+      error?.message ?? "Could not link the recovery UUID to this account."
+    );
+  }
+
+  return data.user;
+}
+
+/**
+ * Initial access:
+ * 1. Generate and save a recovery UUID locally.
+ * 2. Create a Supabase anonymous account (does not send an email).
+ * 3. Link the anonymous account to a synthetic email/password identity
+ *    so the UUID can be used to restore the account on another device.
+ *
+ * Existing installations with the previous email/password guest account
+ * are still supported through signInWithPassword().
+ */
 export async function ensureGuestSession(): Promise<GuestSession> {
   if (typeof window === "undefined") {
     throw new Error("Guest authentication can only run in the browser.");
@@ -79,31 +117,59 @@ export async function ensureGuestSession(): Promise<GuestSession> {
   }
 
   let guestCode = window.localStorage.getItem(GUEST_CODE_STORAGE_KEY);
+  let user: User;
+  let createdNewAccount = false;
+  let recoveryLinked = false;
 
+  // A valid existing Supabase session is reused.
   if (session?.user) {
+    user = session.user;
+
     if (!guestCode) {
       throw new Error(
-        "The MediPass recovery code is missing. Please restore your account using your saved UUID."
+        "The MediPass recovery UUID is missing. This account cannot be safely matched to a recovery code. Restore it using your saved UUID."
       );
     }
 
-    await createOrUpdateProfile(session.user.id);
+    guestCode = normalizeGuestCode(guestCode);
+
+    if (!isValidGuestCode(guestCode)) {
+      throw new Error("The saved MediPass recovery UUID is invalid.");
+    }
+
+    // Older sessions may still be anonymous because identity linking
+    // could not complete on the first visit. Retry it on the next load.
+    if (user.is_anonymous) {
+      try {
+        user = await linkAnonymousAccount(guestCode);
+        recoveryLinked = true;
+      } catch (linkError) {
+        console.warn(
+          "MediPass account is active, but recovery UUID linking is pending:",
+          linkError
+        );
+        recoveryLinked = false;
+      }
+    } else {
+      recoveryLinked = true;
+    }
+
+    await createOrUpdateProfile(user.id);
 
     return {
-      user: session.user,
+      user,
       guestCode,
-      createdNewAccount: false
+      createdNewAccount: false,
+      recoveryLinked
     };
   }
 
-  let user: User;
-  let createdNewAccount = false;
-
+  // If a UUID exists, first try to restore an existing linked account.
   if (guestCode) {
     guestCode = normalizeGuestCode(guestCode);
 
     if (!isValidGuestCode(guestCode)) {
-      throw new Error("The saved MediPass recovery code is invalid.");
+      throw new Error("The saved MediPass recovery UUID is invalid.");
     }
 
     const { data, error } = await supabase.auth.signInWithPassword({
@@ -111,21 +177,50 @@ export async function ensureGuestSession(): Promise<GuestSession> {
       password: guestCode
     });
 
-    if (error || !data.user) {
-      throw new Error(
-        "Could not restore your guest account. Please check your connection or restore using your original recovery UUID."
-      );
-    }
+    if (!error && data.user && data.session) {
+      user = data.user;
+      recoveryLinked = true;
+    } else {
+      // This fallback handles an earlier failed sign-up attempt where
+      // the browser saved the UUID but Supabase never created the account.
+      const { data: anonymousData, error: anonymousError } =
+        await supabase.auth.signInAnonymously({
+          options: {
+            data: {
+              account_type: "medipass_guest"
+            }
+          }
+        });
 
-    user = data.user;
+      if (anonymousError || !anonymousData.user || !anonymousData.session) {
+        throw new Error(
+          `Could not start a guest session. Enable Anonymous Sign-Ins in Supabase Authentication settings. ${anonymousError?.message ?? error?.message ?? ""}`
+        );
+      }
+
+      user = anonymousData.user;
+      createdNewAccount = true;
+
+      try {
+        user = await linkAnonymousAccount(guestCode);
+        recoveryLinked = true;
+      } catch (linkError) {
+        // Keep the current guest session usable. The recovery code is
+        // shown as pending in the UI until the identity link succeeds.
+        console.warn(
+          "MediPass account is active, but recovery UUID linking is pending:",
+          linkError
+        );
+        recoveryLinked = false;
+      }
+    }
   } else {
+    // New installation: anonymous sign-in avoids email sign-up rate limits.
     guestCode = crypto.randomUUID().toLowerCase();
 
     window.localStorage.setItem(GUEST_CODE_STORAGE_KEY, guestCode);
 
-    const { data, error } = await supabase.auth.signUp({
-      email: createSyntheticEmail(guestCode),
-      password: guestCode,
+    const { data, error } = await supabase.auth.signInAnonymously({
       options: {
         data: {
           account_type: "medipass_guest"
@@ -133,21 +228,29 @@ export async function ensureGuestSession(): Promise<GuestSession> {
       }
     });
 
-    if (error) {
-      window.localStorage.removeItem(GUEST_CODE_STORAGE_KEY);
+    if (error || !data.user || !data.session) {
+      // Keep the UUID so a transient error does not generate a new one
+      // on every refresh. The UI will show the actual error to the user.
       throw new Error(
-        `Could not create your guest account: ${error.message}`
-      );
-    }
-
-    if (!data.user || !data.session) {
-      throw new Error(
-        "Guest account creation did not return an active session. Check that email confirmation is disabled in Supabase."
+        `Could not create your guest session: ${error?.message ?? "No authenticated session was returned."} Enable Anonymous Sign-Ins in Supabase Authentication settings.`
       );
     }
 
     user = data.user;
     createdNewAccount = true;
+
+    try {
+      user = await linkAnonymousAccount(guestCode);
+      recoveryLinked = true;
+    } catch (linkError) {
+      // The anonymous session itself remains usable even if linking fails.
+      // The home screen clearly warns that cross-device recovery is pending.
+      console.warn(
+        "MediPass account is active, but recovery UUID linking is pending:",
+        linkError
+      );
+      recoveryLinked = false;
+    }
   }
 
   await createOrUpdateProfile(user.id);
@@ -155,10 +258,16 @@ export async function ensureGuestSession(): Promise<GuestSession> {
   return {
     user,
     guestCode,
-    createdNewAccount
+    createdNewAccount,
+    recoveryLinked
   };
 }
 
+/**
+ * Restore a previously linked guest account on another device.
+ * The UUID is both the deterministic synthetic email password and
+ * the value stored locally for future visits.
+ */
 export async function restoreGuestSession(
   inputCode: string
 ): Promise<GuestSession> {
@@ -181,7 +290,7 @@ export async function restoreGuestSession(
 
   if (error || !data.user || !data.session) {
     throw new Error(
-      "The recovery code was not accepted. Please check the UUID."
+      "The recovery UUID could not sign in. Confirm that account linking completed on the original device and check that the UUID is correct."
     );
   }
 
@@ -192,7 +301,8 @@ export async function restoreGuestSession(
   return {
     user: data.user,
     guestCode,
-    createdNewAccount: false
+    createdNewAccount: false,
+    recoveryLinked: true
   };
 }
 

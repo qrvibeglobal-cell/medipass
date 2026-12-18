@@ -57,6 +57,8 @@ type Dictionary = {
   copyCode: string;
   copied: string;
   recoveryWarning: string;
+  recoveryLinked: string;
+  recoveryPending: string;
   home: string;
   add: string;
   share: string;
@@ -100,6 +102,8 @@ const translations: Record<Language, Dictionary> = {
     copied: "Copied",
     recoveryWarning:
       "Keep this UUID private. Anyone who obtains it can access your medication account.",
+    recoveryLinked: "Recovery is ready. You can use this UUID to restore your account on another device.",
+    recoveryPending: "Your account is working, but UUID recovery is not linked yet. Keep this device and UUID safe, and check your Supabase Email confirmation setting.",
     home: "Home",
     add: "Add",
     share: "Show doctor",
@@ -141,6 +145,8 @@ const translations: Record<Language, Dictionary> = {
     copied: "Nakopya na",
     recoveryWarning:
       "Panatilihing pribado ang UUID na ito. Maaaring ma-access ng ibang tao ang iyong account kapag nakuha nila ito.",
+    recoveryLinked: "Handa na ang recovery. Maaari mong gamitin ang UUID na ito upang ibalik ang account sa ibang device.",
+    recoveryPending: "Gumagana ang iyong account, ngunit hindi pa nakakabit ang UUID recovery. Itago nang ligtas ang device at UUID, at tingnan ang Email confirmation setting sa Supabase.",
     home: "Home",
     add: "Idagdag",
     share: "Ipakita sa doktor",
@@ -203,6 +209,7 @@ export default function HomePage() {
   const [language, setLanguage] = useState<Language>("en");
   const [userId, setUserId] = useState<string | null>(null);
   const [guestCode, setGuestCode] = useState("");
+  const [recoveryLinked, setRecoveryLinked] = useState(false);
   const [medications, setMedications] = useState<Medication[]>([]);
   const [allergies, setAllergies] = useState<string[]>([]);
   const [loading, setLoading] = useState(true);
@@ -225,6 +232,7 @@ export default function HomePage() {
 
         setUserId(guest.user.id);
         setGuestCode(guest.guestCode);
+        setRecoveryLinked(guest.recoveryLinked);
 
         const [medicationResult, profileResult] = await Promise.all([
           supabase
@@ -697,6 +705,9 @@ export default function HomePage() {
         </div>
         <p className="mt-2 text-xs leading-relaxed text-slate-500">
           {t.recoveryWarning}
+        </p>
+        <p className={`mt-3 rounded-xl px-3 py-2 text-xs leading-relaxed ${recoveryLinked ? "bg-emerald-50 text-emerald-700" : "bg-amber-50 text-amber-800"}`}>
+          {recoveryLinked ? t.recoveryLinked : t.recoveryPending}
         </p>
         <div className="mt-4 flex items-center gap-2">
           <code className="min-w-0 flex-1 break-all rounded-xl bg-slate-50 p-3 text-xs font-semibold text-slate-700">
