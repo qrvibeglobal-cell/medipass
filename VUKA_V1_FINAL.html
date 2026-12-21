@@ -453,108 +453,57 @@ input,select,textarea{font-size:16px!important;}
 }
 </style>
 
-<style id="vuka-driver-lead-layout-hotfix">
-/* VUKA layout hotfix: these rules are in the MAIN document head (not the print template). */
-/* Compact dark official ID pass; remove the decorative wave that was escaping above the card. */
-#main .vuka-id-card,
-#modal-root .vuka-id-card,
-.vuka-id-card {
-  position:relative!important; isolation:isolate!important; display:flex!important; flex-direction:column!important;
-  justify-content:space-between!important; width:100%!important; max-width:720px!important; min-height:248px!important;
-  box-sizing:border-box!important; overflow:hidden!important; border:1px solid rgba(255,255,255,.16)!important;
-  border-radius:16px!important; background:#0A192F!important; background-image:none!important;
-  color:#FFFFFF!important; padding:16px 17px!important; margin:0!important;
-}
-.vuka-id-card .vuka-id-wave{display:none!important;width:0!important;height:0!important;visibility:hidden!important;}
-.vuka-id-card .vuka-id-card-top,.vuka-id-card .vuka-id-card-main,.vuka-id-card .vuka-id-card-footer{position:relative!important;z-index:1!important;}
-.vuka-id-card .vuka-id-brand,.vuka-id-card .vuka-id-brand-copy strong,.vuka-id-card .vuka-id-name,.vuka-id-card .vuka-id-meta-item strong{color:#fff!important;}
-.vuka-id-card .vuka-id-brand-copy span,.vuka-id-card .vuka-id-number{color:#D8E1EC!important;}
-.vuka-id-card .vuka-id-eyebrow,.vuka-id-card .vuka-id-meta-item span,.vuka-id-card .vuka-id-qr-caption,.vuka-id-card .vuka-id-card-footer{color:#AABBD0!important;}
-.vuka-id-card .vuka-id-brand img{display:block!important;width:36px!important;height:36px!important;min-width:36px!important;max-width:36px!important;min-height:36px!important;max-height:36px!important;object-fit:contain!important;flex:0 0 36px!important;}
-.vuka-id-card .vuka-id-chip{width:38px!important;height:29px!important;flex:0 0 38px!important;}
-.vuka-id-card .vuka-id-qr-paper{width:104px!important;height:104px!important;min-width:104px!important;max-width:104px!important;padding:6px!important;background:#fff!important;border:1px solid #fff!important;border-radius:7px!important;display:grid!important;place-items:center!important;}
-.vuka-id-card .vuka-id-qr-paper .qr-grid{width:100%!important;height:100%!important;}
-.vuka-id-card .vuka-id-card-footer .status{color:#5FE0A4!important;white-space:nowrap!important;}
-.id-proof-card .vuka-id-card{margin:12px 0 0!important;}
-.modal-body>.vuka-id-card{margin:0 auto!important;}
 
-/* Driver Operations/Ledger/ID and Lead Stage: one permanent bottom row, never wrap. */
-#main.main{padding-bottom:calc(92px + env(safe-area-inset-bottom))!important;}
-#main .workspace-tabbar:not(.passenger-only-tabs){
-  position:fixed!important; z-index:999!important; left:0!important; right:0!important; bottom:0!important;
-  width:100%!important; max-width:none!important; height:calc(66px + env(safe-area-inset-bottom))!important;
-  min-height:calc(66px + env(safe-area-inset-bottom))!important; max-height:calc(66px + env(safe-area-inset-bottom))!important;
-  display:grid!important; grid-auto-flow:column!important; grid-auto-columns:minmax(0,1fr)!important;
-  grid-template-rows:1fr!important; align-items:stretch!important; gap:0!important;
-  margin:0!important; padding:5px 12px calc(5px + env(safe-area-inset-bottom))!important;
-  border:0!important; border-top:1px solid #E2E8F0!important; border-radius:0!important;
-  background:#FFFFFF!important; box-sizing:border-box!important; overflow:hidden!important;
-}
-#main .workspace-tabbar:not(.passenger-only-tabs) .workspace-tab{
-  display:flex!important; flex-direction:column!important; flex-wrap:nowrap!important; align-items:center!important;
-  justify-content:center!important; align-self:stretch!important; min-width:0!important; min-height:0!important;
-  width:100%!important; height:100%!important; margin:0!important; padding:4px 2px!important;
-  border:0!important; border-radius:9px!important; background:transparent!important;
-  color:#64748B!important; font-size:10px!important; line-height:1.1!important; font-weight:700!important;
-  white-space:nowrap!important; overflow:hidden!important;
-}
-#main .workspace-tabbar:not(.passenger-only-tabs) .workspace-tab span{
-  display:block!important; width:100%!important; max-width:100%!important; font-size:10px!important;
-  line-height:1.1!important; text-align:center!important; white-space:nowrap!important;
-  overflow:hidden!important; text-overflow:clip!important;
-}
-#main .workspace-tabbar:not(.passenger-only-tabs) .workspace-tab svg{
-  display:block!important; width:20px!important; height:20px!important; min-width:20px!important;
-  min-height:20px!important; flex:0 0 20px!important; fill:none!important; stroke:currentColor!important;
-  stroke-width:2!important; stroke-linecap:round!important; stroke-linejoin:round!important;
-}
-#main .workspace-tabbar:not(.passenger-only-tabs) .workspace-tab.active{background:#F1F5F9!important;color:#0A192F!important;font-weight:850!important;}
-@media(min-width:700px){
-  #main .workspace-tabbar:not(.passenger-only-tabs){left:50%!important;right:auto!important;transform:translateX(-50%)!important;width:min(100%,760px)!important;border-left:1px solid #E2E8F0!important;border-right:1px solid #E2E8F0!important;}
-}
-@media(max-width:420px){
-  #main .vuka-id-card{min-height:236px!important;padding:13px!important;border-radius:13px!important;}
-  #main .vuka-id-card .vuka-id-card-main{grid-template-columns:minmax(0,1fr) 88px!important;gap:8px!important;padding:12px 0 9px!important;}
-  #main .vuka-id-card .vuka-id-qr-paper{width:84px!important;height:84px!important;min-width:84px!important;max-width:84px!important;}
-  #main .vuka-id-card .vuka-id-name{font-size:19px!important;}
-}
 
-/* VUKA 1.0.22: simplify official ID into a stable flat identity panel. No decorative card silhouette or wave. */
-.vuka-id-card,
-#main .vuka-id-card,
-.modal-body .vuka-id-card,
-.id-proof-card .vuka-id-card {
-  position:relative!important; isolation:isolate!important;
-  display:block!important; width:100%!important; max-width:100%!important;
-  min-height:0!important; height:auto!important; overflow:visible!important;
-  box-sizing:border-box!important; margin:12px 0 0!important;
-  padding:16px!important; border:0!important; border-radius:0!important;
-  background:#0A192F!important; color:#FFFFFF!important;
-  box-shadow:none!important;
-}
-.vuka-id-card .vuka-id-wave{display:none!important;}
-.vuka-id-card .vuka-id-card-top{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;min-height:36px!important;}
-.vuka-id-card .vuka-id-chip{width:34px!important;height:25px!important;flex:0 0 34px!important;border-radius:4px!important;}
-.vuka-id-card .vuka-id-brand{display:flex!important;align-items:center!important;gap:8px!important;}
-.vuka-id-card .vuka-id-brand img{display:block!important;width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;max-width:36px!important;max-height:36px!important;object-fit:contain!important;flex:0 0 36px!important;}
-.vuka-id-card .vuka-id-card-main{display:grid!important;grid-template-columns:minmax(0,1fr) 88px!important;align-items:end!important;gap:10px!important;padding:18px 0 14px!important;}
-.vuka-id-card .vuka-id-card-info{min-width:0!important;}
-.vuka-id-card .vuka-id-name{font-size:clamp(17px,4vw,23px)!important;line-height:1.15!important;overflow-wrap:anywhere!important;}
-.vuka-id-card .vuka-id-meta{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important;margin-top:13px!important;padding-top:11px!important;}
-.vuka-id-card .vuka-id-meta-item{min-width:0!important;}
-.vuka-id-card .vuka-id-meta-item strong{overflow-wrap:anywhere!important;}
-.vuka-id-card .vuka-id-qr-panel{width:88px!important;min-width:88px!important;display:flex!important;align-items:center!important;justify-self:end!important;}
-.vuka-id-card .vuka-id-qr-paper{width:84px!important;height:84px!important;min-width:84px!important;max-width:84px!important;padding:5px!important;border-radius:0!important;background:#fff!important;}
-.vuka-id-card .vuka-id-qr-paper .qr-grid{width:100%!important;height:100%!important;}
-.vuka-id-card .vuka-id-card-footer{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;padding-top:10px!important;border-top:1px solid rgba(255,255,255,.2)!important;}
-.vuka-id-card .vuka-id-card-footer .status{white-space:nowrap!important;color:#5FE0A4!important;}
-@media(max-width:360px){
- .vuka-id-card,#main .vuka-id-card,.modal-body .vuka-id-card{padding:12px!important;}
- .vuka-id-card .vuka-id-card-main{grid-template-columns:minmax(0,1fr) 76px!important;gap:7px!important;}
- .vuka-id-card .vuka-id-qr-panel{width:76px!important;min-width:76px!important;}
- .vuka-id-card .vuka-id-qr-paper{width:72px!important;height:72px!important;min-width:72px!important;max-width:72px!important;}
- .vuka-id-card .vuka-id-meta{grid-template-columns:1fr!important;}
-}
+<style id="vuka-v1-0-23-structural-repair">
+/* Driver ID is intentionally a flat identity panel, not a card component. */
+.driver-id-proof-screen{width:100%;max-width:100%;margin:0;padding:0 0 18px;background:#fff;}
+.driver-id-proof-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px;padding:0;}
+.driver-id-flat-panel{display:grid!important;grid-template-columns:minmax(0,1fr) 104px!important;grid-template-areas:"head head" "info qr" "foot foot";align-items:start;column-gap:14px;row-gap:14px;width:100%;max-width:100%;min-width:0;min-height:0;height:auto;margin:0!important;padding:17px 16px 13px!important;box-sizing:border-box!important;border:0!important;border-radius:0!important;outline:0!important;box-shadow:none!important;background:#0A192F!important;background-image:none!important;color:#FFFFFF!important;overflow:hidden;}
+.driver-id-flat-panel *{box-sizing:border-box;}
+.driver-id-flat-header{grid-area:head;display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0;min-height:36px;}
+.driver-id-flat-brand{display:flex;align-items:center;gap:9px;min-width:0;color:#FFFFFF;}
+.driver-id-flat-brand img{display:block!important;width:36px!important;height:36px!important;min-width:36px!important;max-width:36px!important;min-height:36px!important;max-height:36px!important;object-fit:contain!important;flex:0 0 36px!important;background:#FFFFFF!important;}
+.driver-id-flat-brand span{display:flex;flex-direction:column;gap:2px;min-width:0;}
+.driver-id-flat-brand strong{font-size:12px;font-weight:900;letter-spacing:.12em;color:#FFFFFF;}
+.driver-id-flat-brand small{font-size:8px;font-weight:700;letter-spacing:.13em;color:#C8D4E2;}
+.driver-id-flat-status{flex:0 0 auto;padding:5px 7px;font-size:8px;font-weight:900;letter-spacing:.1em;white-space:nowrap;}
+.driver-id-flat-status.is-verified{color:#75E2B1;background:rgba(16,185,129,.13);}
+.driver-id-flat-status.is-pending{color:#F6D28B;background:rgba(245,158,11,.13);}
+.driver-id-flat-info{grid-area:info;min-width:0;color:#FFFFFF;}
+.driver-id-flat-kicker{font-size:8px;line-height:1.3;font-weight:850;letter-spacing:.18em;color:#A9BBD0;margin-bottom:6px;}
+.driver-id-flat-name{font-size:clamp(18px,4.4vw,23px);line-height:1.12;letter-spacing:-.025em;font-weight:850;color:#FFFFFF;margin:0 0 4px;overflow-wrap:anywhere;}
+.driver-id-flat-number{font-size:11px;line-height:1.35;letter-spacing:.1em;font-weight:800;color:#D8E2EE;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;}
+.driver-id-flat-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px;margin-top:13px;padding-top:11px;border-top:1px solid rgba(255,255,255,.18);}
+.driver-id-flat-details>div{display:flex;flex-direction:column;gap:3px;min-width:0;}
+.driver-id-flat-details span{font-size:7px;line-height:1.25;letter-spacing:.11em;font-weight:800;color:#9FB2C8;}
+.driver-id-flat-details strong{font-size:10px;line-height:1.3;font-weight:750;color:#FFFFFF;overflow-wrap:anywhere;}
+.driver-id-flat-qr-column{grid-area:qr;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;align-self:center;min-width:0;width:104px;}
+.driver-id-flat-qr{width:96px;height:96px;padding:5px;background:#FFFFFF;border:0;border-radius:0;display:grid;place-items:center;overflow:hidden;}
+.driver-id-flat-qr .qr-grid{display:grid!important;width:86px!important;height:86px!important;grid-template-columns:repeat(29,1fr)!important;grid-template-rows:repeat(29,1fr)!important;}
+.driver-id-flat-qr .qr-cell{background:#FFFFFF;}
+.driver-id-flat-qr .qr-cell.on{background:#0A192F;}
+.driver-id-flat-qr-column>span{font-size:7px;font-weight:850;letter-spacing:.12em;color:#C8D4E2;white-space:nowrap;}
+.driver-id-flat-footer{grid-area:foot;display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:9px;border-top:1px solid rgba(255,255,255,.18);color:#AABBD0;font-size:7px;letter-spacing:.12em;font-weight:800;}
+.driver-id-flat-footer span:last-child{color:#75E2B1;text-align:right;}
+.driver-id-proof-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:13px;}
+.driver-id-proof-actions .btn{min-width:0;white-space:normal;line-height:1.2;}
+.modal-body .driver-id-flat-panel{width:100%;margin:0!important;}
+.modal-body .driver-id-flat-qr{width:92px;height:92px;}
+.modal-body .driver-id-flat-qr .qr-grid{width:82px!important;height:82px!important;}
+
+/* Driver / Lead navigation is portalled to body, outside #main and all scrollers. */
+#workspace-tab-root{position:fixed!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;z-index:1500!important;width:100%!important;max-width:none!important;margin:0!important;padding:0 0 env(safe-area-inset-bottom)!important;display:block!important;transform:none!important;filter:none!important;contain:none!important;pointer-events:none;}
+#workspace-tab-root:empty{display:none!important;}
+#workspace-tab-root .workspace-tabbar:not(.passenger-only-tabs){position:static!important;inset:auto!important;transform:none!important;width:100%!important;max-width:none!important;height:62px!important;min-height:62px!important;max-height:62px!important;display:grid!important;grid-auto-flow:column!important;grid-auto-columns:minmax(0,1fr)!important;grid-template-rows:1fr!important;align-items:stretch!important;gap:0!important;margin:0!important;padding:4px 10px!important;border:0!important;border-top:1px solid #E2E8F0!important;border-radius:0!important;background:#FFFFFF!important;box-sizing:border-box!important;overflow:hidden!important;pointer-events:auto;}
+#workspace-tab-root .workspace-tab{display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:center!important;gap:4px!important;min-width:0!important;min-height:0!important;width:100%!important;height:100%!important;margin:0!important;padding:3px 2px!important;border:0!important;border-radius:0!important;background:transparent!important;color:#64748B!important;font-size:10px!important;line-height:1.1!important;font-weight:750!important;white-space:nowrap!important;overflow:hidden!important;}
+#workspace-tab-root .workspace-tab span{display:block!important;width:100%!important;max-width:100%!important;font-size:10px!important;line-height:1.1!important;text-align:center!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;}
+#workspace-tab-root .workspace-tab svg{display:block!important;width:20px!important;height:20px!important;min-width:20px!important;min-height:20px!important;flex:0 0 20px!important;fill:none!important;stroke:currentColor!important;stroke-width:2!important;stroke-linecap:round!important;stroke-linejoin:round!important;}
+#workspace-tab-root .workspace-tab.active{background:#F1F5F9!important;color:#0A192F!important;font-weight:900!important;}
+body.workspace-nav-active #main.main{padding-bottom:calc(96px + env(safe-area-inset-bottom))!important;}
+body.workspace-nav-active .footer{padding-bottom:calc(75px + env(safe-area-inset-bottom))!important;}
+@media(max-width:380px){.driver-id-flat-panel{grid-template-columns:minmax(0,1fr) 88px!important;column-gap:8px;row-gap:11px;padding:14px 12px 12px!important;}.driver-id-flat-qr-column{width:88px;}.driver-id-flat-qr{width:82px;height:82px;padding:4px;}.driver-id-flat-qr .qr-grid{width:74px!important;height:74px!important;}.driver-id-flat-details{gap:8px 7px;}.driver-id-flat-details strong{font-size:9px;}.driver-id-flat-brand strong{font-size:11px;}.driver-id-flat-status{font-size:7px;padding:4px 5px;}}
+@media(min-width:760px){#workspace-tab-root .workspace-tabbar:not(.passenger-only-tabs){width:min(100%,760px)!important;margin:0 auto!important;border-left:1px solid #E2E8F0!important;border-right:1px solid #E2E8F0!important;}}
 </style>
 </head>
 <body>
@@ -578,10 +527,11 @@ input,select,textarea{font-size:16px!important;}
   </nav>
 
   <main id="main" class="main"><div class="loading">Connecting to VUKA Cloud…</div></main>
+  <div id="workspace-tab-root" class="workspace-tab-root" aria-label="Workspace navigation"></div>
   <div id="modal-root" class="modal-root"></div>
   <div id="toast-root"></div>
   <footer class="footer">
-    <span class="footer-brand">VUKA · Nairobi Mobility &amp; Credit Infrastructure · Ver.1.0.19</span>
+    <span class="footer-brand">VUKA · Nairobi Mobility &amp; Credit Infrastructure · Ver.1.0.23</span>
     <div class="footer-actions">
       <label class="eco-footer-link" for="eco-toggle"><input id="eco-toggle" type="checkbox"><span id="eco-label">Eco Mode</span></label>
       <button id="logout-button" class="footer-link" type="button" data-action="logout" hidden>Sign out</button>
@@ -1511,9 +1461,13 @@ input,select,textarea{font-size:16px!important;}
     activateLocalFallback(role,{full_name:state.profile?.full_name||meta.full_name,phone_or_driver_id:meta.phone,bike_number:state.pendingEntryData?.bike_number,stage_name:state.pendingEntryData?.stage_name,demo:!!meta.vuka_demo},error);
   }
   function render(){
+    const workspaceTabRoot=document.getElementById('workspace-tab-root');
+    if(workspaceTabRoot)workspaceTabRoot.innerHTML='';
     document.documentElement.lang=state.locale==='sw'?'sw':'en';
     document.body.dataset.locale=state.locale;
     const activeRole=state.profile?.role||state.screen||APP_ROUTE_ROLE;
+    document.body.classList.toggle('workspace-nav-active',
+      (activeRole==='driver'&&!!state.driver)||(activeRole==='chairman'&&!!state.stage));
     const headerLogo=$('#brand-logo');if(headerLogo)headerLogo.src=vukaLogoSource(activeRole);
     const headerLogout=$('#header-logout');
     const workspaceLoggedIn=!!(state.profile&&['driver','chairman'].includes(state.profile.role));
@@ -1659,7 +1613,14 @@ input,select,textarea{font-size:16px!important;}
     }
     const current=active==='passenger'?(state.passengerTab||'ride'):active==='driver'?(state.driverTab||'operations'):'chairman';
     const aria=active==='passenger'?t('passengerNavigation'):active==='driver'?t('driverNavigation'):t('stageNavigation');
-    return `<nav class="workspace-tabbar ${active==='passenger'?'passenger-only-tabs':''}" style="grid-template-columns:repeat(${items.length},minmax(0,1fr))" aria-label="${aria}">${items.map(item=>`<button class="workspace-tab ${current===item.value?'active':''} ${item.tab==='scan'?'qr-nav-tab':''}" type="button" data-action="${item.action}" ${item.tab?`data-tab="${item.tab}"`:''} ${item.tab==='scan'?'aria-label="Scan Bike QR" title="Open bike QR scanner"':''} ${item.action==='driver-tab'?`data-value="${item.value}"`:''} aria-current="${current===item.value?'page':'false'}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${item.icon}</svg><span>${item.label}</span></button>`).join('')}</nav>`;
+    const markup=`<nav class="workspace-tabbar ${active==='passenger'?'passenger-only-tabs':''}" style="grid-template-columns:repeat(${items.length},minmax(0,1fr))" aria-label="${aria}">${items.map(item=>`<button class="workspace-tab ${current===item.value?'active':''} ${item.tab==='scan'?'qr-nav-tab':''}" type="button" data-action="${item.action}" ${item.tab?`data-tab="${item.tab}"`:''} ${item.tab==='scan'?'aria-label="Scan Bike QR" title="Open bike QR scanner"':''} ${item.action==='driver-tab'?`data-value="${item.value}"`:''} aria-current="${current===item.value?'page':'false'}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${item.icon}</svg><span>${item.label}</span></button>`).join('')}</nav>`;
+    const portal=document.getElementById('workspace-tab-root');
+    if(active==='driver'||active==='chairman'){
+      if(portal)portal.innerHTML=markup;
+      return '';
+    }
+    if(portal)portal.innerHTML='';
+    return markup;
   }
 
   function walletAreaRows(){
@@ -1803,34 +1764,46 @@ input,select,textarea{font-size:16px!important;}
     const d=driver||{};
     const verified=d.verification_status==='active';
     const qr=qrMarkup(d.driver_id);
-    return `<div class="vuka-id-card" aria-label="VUKA official driver identification details">
-      <div class="vuka-id-card-top">
-        <div class="vuka-id-chip" aria-label="Secure chip"></div>
-        <div class="vuka-id-brand"><div class="vuka-id-brand-copy"><strong>VUKA</strong><span>NAIROBI · KENYA</span></div><img src="${vukaLogoSource('driver')}" alt="VUKA Driver logo" width="36" height="36" style="width:36px;height:36px;object-fit:contain"></div>
-      </div>
-      <div class="vuka-id-card-main">
-        <div class="vuka-id-card-info">
-          <div class="vuka-id-eyebrow">OFFICIAL DRIVER ID</div>
-          <div class="vuka-id-name">${escapeHTML(d.full_name||'VUKA Rider')}</div>
-          <div class="vuka-id-number">${escapeHTML(extractDriverId(d.driver_id)||d.driver_id||'—')}</div>
-          <div class="vuka-id-meta">
-            <div class="vuka-id-meta-item"><span>Bike</span><strong>${escapeHTML(d.bike_number||'—')}</strong></div>
-            <div class="vuka-id-meta-item"><span>Stage</span><strong>${escapeHTML(d.stage_name||'Westlands Sarit Stage')}</strong></div>
-            <div class="vuka-id-meta-item"><span>Incident-free rides</span><strong>${number(d.incident_free_rides||0)}</strong></div>
-          </div>
+    const stageName=d.stage_name||'Independent Driver';
+    return `<section class="driver-id-flat-panel" aria-label="Official VUKA driver identity">
+      <header class="driver-id-flat-header">
+        <div class="driver-id-flat-brand">
+          <img src="${vukaLogoSource('driver')}" alt="VUKA Driver" width="36" height="36" style="display:block;width:36px;height:36px;min-width:36px;max-width:36px;min-height:36px;max-height:36px;object-fit:contain;flex:0 0 36px;background:#FFFFFF">
+          <span><strong>VUKA DRIVER</strong><small>NAIROBI · KENYA</small></span>
         </div>
-        <div class="vuka-id-qr-panel"><div class="vuka-id-qr-paper">${qr}</div><div class="vuka-id-qr-caption">SCAN TO VERIFY</div></div>
+        <span class="driver-id-flat-status ${verified?'is-verified':'is-pending'}">${verified?'VERIFIED':'PENDING'}</span>
+      </header>
+      <div class="driver-id-flat-info">
+        <div class="driver-id-flat-kicker">OFFICIAL DRIVER ID</div>
+        <h2 class="driver-id-flat-name">${escapeHTML(d.full_name||'VUKA Rider')}</h2>
+        <div class="driver-id-flat-number">${escapeHTML(extractDriverId(d.driver_id)||d.driver_id||'—')}</div>
+        <div class="driver-id-flat-details">
+          <div><span>BIKE NUMBER</span><strong>${escapeHTML(d.bike_number||'—')}</strong></div>
+          <div><span>STAGE</span><strong>${escapeHTML(stageName)}</strong></div>
+          <div><span>INCIDENT-FREE RIDES</span><strong>${number(d.incident_free_rides||0)}</strong></div>
+        </div>
       </div>
-      <div class="vuka-id-card-footer"><span>VUKA MOBILITY · RIDER ID</span><span class="status">${verified?'● VERIFIED':'● PENDING'}</span></div>
-    </div>`;
+      <div class="driver-id-flat-qr-column">
+        <div class="driver-id-flat-qr">${qr}</div>
+        <span>SCAN TO VERIFY</span>
+      </div>
+      <footer class="driver-id-flat-footer"><span>VUKA MOBILITY</span><span>${verified?'● VERIFIED · STAGE MEMBER':'● PENDING APPROVAL'}</span></footer>
+    </section>`;
   }
+
   function renderIdProof(){
     const d=state.driver;
     const verified=d.verification_status==='active';
-    return `<section class="card id-proof-card">
-      <div class="id-proof-topline"><span class="eyebrow">OFFICIAL DRIVER ID</span><span class="pill ${verified?'green':'amber'}">${verified?'VERIFIED':t('pending').toUpperCase()}</span></div>
+    return `<section class="driver-id-proof-screen">
+      <div class="driver-id-proof-heading">
+        <div><div class="eyebrow">VUKA DRIVER</div><h1 class="page-title">ID & Proof</h1></div>
+        <span class="pill ${verified?'green':'amber'}">${verified?'VERIFIED':t('pending').toUpperCase()}</span>
+      </div>
       ${renderOfficialIdCard(d)}
-      <div class="id-proof-actions"><button class="btn" type="button" data-action="show-id">Show Official ID</button><button class="btn secondary" type="button" data-action="income-proof">Generate Income Proof</button></div>
+      <div class="driver-id-proof-actions">
+        <button class="btn" type="button" data-action="show-id">Show Official ID</button>
+        <button class="btn secondary" type="button" data-action="income-proof">Generate Income Proof</button>
+      </div>
       <button class="btn secondary full" type="button" style="margin-top:10px" data-action="print-stickers">Print A4 QR sticker sheet · 6 stickers</button>
     </section>`;
   }
@@ -1959,88 +1932,7 @@ html[lang="sw"] .workspace-tabbar.passenger-only-tabs .workspace-tab{font-size:1
 html[lang="sw"] .workspace-tabbar.passenger-only-tabs .workspace-tab span{font-size:9px;line-height:1.12;white-space:normal;text-align:center;}\nhtml[lang="sw"] .workspace-tabbar:not(.passenger-only-tabs) .workspace-tab span{font-size:9px!important;white-space:nowrap!important;}
 html[lang="sw"] .wallet-language{white-space:nowrap;flex:0 0 auto;}
 
-  /* VUKA 1.0.20: official Driver ID card restored as a compact dark premium pass. */
-  .vuka-id-card{position:relative;isolation:isolate;width:100%;max-width:720px;min-height:270px;overflow:hidden;border-radius:16px;background:#0A192F;color:#FFFFFF;border:1px solid rgba(255,255,255,.12);padding:17px 18px;display:flex;flex-direction:column;justify-content:space-between;}
-  .vuka-id-wave{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.17;stroke:#8EA5C2;stroke-width:1.3;fill:none;pointer-events:none;}
-  .vuka-id-card-top{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:42px;}
-  .vuka-id-chip{width:38px;height:29px;flex:0 0 38px;border:1px solid rgba(255,255,255,.66);border-radius:6px;background:linear-gradient(90deg,transparent 31%,rgba(255,255,255,.65) 32%,rgba(255,255,255,.65) 34%,transparent 35%,transparent 65%,rgba(255,255,255,.65) 66%,rgba(255,255,255,.65) 68%,transparent 69%),linear-gradient(0deg,transparent 31%,rgba(255,255,255,.65) 32%,rgba(255,255,255,.65) 34%,transparent 35%,transparent 65%,rgba(255,255,255,.65) 66%,rgba(255,255,255,.65) 68%,transparent 69%);background-color:#C7D2DF;}
-  .vuka-id-brand{display:flex;align-items:center;gap:9px;color:#FFFFFF;text-align:right;}
-  .vuka-id-brand-copy{display:flex;flex-direction:column;gap:2px;}
-  .vuka-id-brand-copy strong{font-size:14px;letter-spacing:.16em;font-weight:900;color:#FFFFFF;}
-  .vuka-id-brand-copy span{font-size:8px;letter-spacing:.16em;color:#C4D0DE;font-weight:700;}
-  .vuka-id-brand img{display:block;width:36px;height:36px;object-fit:contain;flex:0 0 36px;border-radius:7px;background:#FFFFFF;padding:0;}
-  .vuka-id-card-main{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:14px;align-items:end;flex:1;padding:17px 0 13px;}
-  .vuka-id-card-info{min-width:0;}
-  .vuka-id-eyebrow{font-size:8px;letter-spacing:.18em;font-weight:850;color:#9FB2C8;margin-bottom:7px;}
-  .vuka-id-name{font-size:clamp(19px,4.3vw,27px);line-height:1.08;letter-spacing:-.035em;font-weight:850;color:#FFFFFF;overflow-wrap:anywhere;}
-  .vuka-id-number{font-size:11px;letter-spacing:.12em;font-variant-numeric:tabular-nums;color:#D8E1EC;font-weight:750;margin-top:6px;}
-  .vuka-id-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 12px;margin-top:15px;padding-top:12px;border-top:1px solid rgba(255,255,255,.18);}
-  .vuka-id-meta-item{display:flex;flex-direction:column;gap:3px;min-width:0;}
-  .vuka-id-meta-item span{font-size:7px;letter-spacing:.12em;text-transform:uppercase;color:#9FB2C8;}
-  .vuka-id-meta-item strong{font-size:10px;line-height:1.25;color:#FFFFFF;font-weight:750;overflow-wrap:anywhere;}
-  .vuka-id-qr-panel{display:flex;flex-direction:column;align-items:center;gap:5px;justify-self:end;}
-  .vuka-id-qr-paper{width:112px;height:112px;padding:7px;background:#FFFFFF;border:1px solid #FFFFFF;border-radius:7px;display:grid;place-items:center;}
-  .vuka-id-qr-paper .qr-grid{width:100%;height:100%;}
-  .vuka-id-qr-caption{font-size:7px;letter-spacing:.17em;color:#C9D6E5;font-weight:850;white-space:nowrap;}
-  .vuka-id-card-footer{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid rgba(255,255,255,.18);padding-top:9px;font-size:7px;letter-spacing:.14em;color:#AABBD0;font-weight:750;}
-  .vuka-id-card-footer .status{color:#5FE0A4;font-weight:900;white-space:nowrap;}
-  .id-proof-card .vuka-id-card{margin-top:13px;}
-  .modal-body>.vuka-id-card{width:100%;}
-  @media(max-width:420px){.vuka-id-card{min-height:248px;padding:14px;border-radius:13px}.vuka-id-card-main{grid-template-columns:minmax(0,1fr) 98px;gap:9px;padding:13px 0 10px}.vuka-id-qr-paper{width:92px;height:92px;padding:6px}.vuka-id-meta{gap:7px 9px;margin-top:12px;padding-top:10px}.vuka-id-meta-item strong{font-size:9px}.vuka-id-brand img{width:36px;height:36px;}}
-  .header-logout{height:30px;border:1px solid #E2E8F0;border-radius:8px;background:#FFFFFF;color:#475569;padding:0 10px;font-size:10px;font-weight:750;white-space:nowrap;}
-  .header-logout[hidden]{display:none!important;}
-  .topbar .header-actions{gap:8px;}
-  .workspace-tabbar .workspace-tab svg{width:20px!important;height:20px!important;fill:none!important;stroke:currentColor!important;stroke-width:2!important;stroke-linecap:round;stroke-linejoin:round;}
-
-
-/* VUKA v1.0.20: hard restore premium ID pass and pin role navigation. */
-.vuka-id-card,
-.modal-body .vuka-id-card,
-.id-proof-card .vuka-id-card{
-  position:relative!important;isolation:isolate!important;
-  display:flex!important;flex-direction:column!important;justify-content:space-between!important;
-  width:100%!important;max-width:720px!important;min-height:270px!important;
-  box-sizing:border-box!important;overflow:hidden!important;
-  border:1px solid rgba(255,255,255,.16)!important;border-radius:16px!important;
-  background:#0A192F!important;color:#FFFFFF!important;
-  padding:17px 18px!important;
-}
-.vuka-id-card *{box-sizing:border-box;}
-.vuka-id-card .vuka-id-wave{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;z-index:0!important;opacity:.17!important;stroke:#8EA5C2!important;fill:none!important;pointer-events:none!important;}
-.vuka-id-card .vuka-id-card-top,
-.vuka-id-card .vuka-id-card-main,
-.vuka-id-card .vuka-id-card-footer{position:relative!important;z-index:2!important;}
-.vuka-id-card .vuka-id-brand,
-.vuka-id-card .vuka-id-brand-copy strong,
-.vuka-id-card .vuka-id-name,
-.vuka-id-card .vuka-id-meta-item strong{color:#FFFFFF!important;}
-.vuka-id-card .vuka-id-brand-copy span,
-.vuka-id-card .vuka-id-number{color:#D8E1EC!important;}
-.vuka-id-card .vuka-id-eyebrow,
-.vuka-id-card .vuka-id-meta-item span,
-.vuka-id-card .vuka-id-qr-caption,
-.vuka-id-card .vuka-id-card-footer{color:#AABBD0!important;}
-.vuka-id-card .vuka-id-brand img{
-  display:block!important;width:36px!important;height:36px!important;
-  min-width:36px!important;max-width:36px!important;min-height:36px!important;max-height:36px!important;
-  flex:0 0 36px!important;object-fit:contain!important;border-radius:7px!important;
-  background:#FFFFFF!important;padding:0!important;
-}
-.vuka-id-card .vuka-id-chip{width:38px!important;height:29px!important;flex:0 0 38px!important;background-color:#C7D2DF!important;}
-.vuka-id-card .vuka-id-qr-paper{
-  width:112px!important;height:112px!important;min-width:112px!important;max-width:112px!important;
-  padding:7px!important;background:#FFFFFF!important;border:1px solid #FFFFFF!important;
-  border-radius:7px!important;display:grid!important;place-items:center!important;
-}
-.vuka-id-card .vuka-id-qr-paper .qr-grid{width:100%!important;height:100%!important;}
-.vuka-id-card .vuka-id-card-footer .status{color:#5FE0A4!important;}
-.modal-body>.vuka-id-card{margin:0 auto!important;}
-@media(max-width:420px){
-  .vuka-id-card{min-height:250px!important;padding:14px!important;}
-  .vuka-id-card .vuka-id-card-main{grid-template-columns:minmax(0,1fr) 94px!important;gap:8px!important;}
-  .vuka-id-card .vuka-id-qr-paper{width:88px!important;height:88px!important;min-width:88px!important;max-width:88px!important;}
-  .vuka-id-card .vuka-id-name{font-size:19px!important;}
-}
+  
 
 /* Driver and Lead navigation: same fixed bottom behaviour as Passenger. */
 .workspace-tabbar:not(.passenger-only-tabs){
@@ -2769,9 +2661,24 @@ body:not(.passenger-wallet-app) #main.main{
       }
     }
     if('serviceWorker' in navigator && window.isSecureContext){
-      window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'})
-        .then(registration=>registration.update().catch(()=>{}))
-        .catch(error=>console.error('VUKA Service Worker registration:',error)),{once:true});
+      window.addEventListener('load',()=>{
+        navigator.serviceWorker.addEventListener('controllerchange',()=>{
+          const reloadKey='vuka-sw-reloaded-v1.0.23';
+          if(!sessionStorage.getItem(reloadKey)){sessionStorage.setItem(reloadKey,'1');window.location.reload();}
+        });
+        navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'})
+          .then(registration=>{
+            registration.update().catch(()=>{});
+            if(registration.waiting)registration.waiting.postMessage({type:'SKIP_WAITING'});
+            registration.addEventListener('updatefound',()=>{
+              const worker=registration.installing;
+              if(worker)worker.addEventListener('statechange',()=>{
+                if(worker.state==='installed'&&navigator.serviceWorker.controller)worker.postMessage({type:'SKIP_WAITING'});
+              });
+            });
+          })
+          .catch(error=>console.error('VUKA Service Worker registration:',error));
+      },{once:true});
     }
   }
 

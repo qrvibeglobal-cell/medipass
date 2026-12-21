@@ -149,3 +149,11 @@ VUKA Ver.1.0.21 update:
 
 
 VUKA Ver.1.0.22 visual update: Official Driver ID is now a flat, square-corner dark identity panel with no decorative wave or card silhouette. QR and text layout are explicitly constrained for narrow screens.
+
+
+VUKA VER.1.0.23 — STRUCTURAL DRIVER ID / FIXED WORKSPACE NAV
+- Replaced legacy VUKA ID-card markup with a new driver-id-flat-panel component. No wave SVG, no card radius, no card shadow.
+- The panel is a square-edged deep-navy identity area with fixed 36px Driver logo, white text, QR, stage and status.
+- Driver and Lead navigation is mounted into #workspace-tab-root directly under body, outside #main and page scrollers.
+- Service Worker cache is vuka-ver-1-0-23-driver-id-nav-structural and removes older vuka caches on activation.
+- index.html and VUKA_V1_FINAL.html are identical.
