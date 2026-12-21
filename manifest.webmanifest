@@ -1,0 +1,30 @@
+{
+  "id": "/",
+  "name": "VUKA",
+  "short_name": "VUKA",
+  "description": "VUKA \u2014 QR ride verification, fare guidance, trip safety and driver tools for Nairobi.",
+  "lang": "en-KE",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "portrait-primary",
+  "background_color": "#FFFFFF",
+  "theme_color": "#FFFFFF",
+  "categories": [
+    "finance",
+    "travel",
+    "business"
+  ],
+  "icons": [
+    {
+      "src": "/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
