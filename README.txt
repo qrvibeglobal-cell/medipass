@@ -146,3 +146,6 @@ VUKA Ver.1.0.21 update:
 - Restored the dark OFFICIAL DRIVER ID card styling and constrained the card logo.
 - Fixed Driver and Lead bottom navigation to stay in a single fixed row at the bottom.
 - Updated the service-worker cache version so the new interface is fetched after deployment.
+
+
+VUKA Ver.1.0.22 visual update: Official Driver ID is now a flat, square-corner dark identity panel with no decorative wave or card silhouette. QR and text layout are explicitly constrained for narrow screens.

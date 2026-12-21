@@ -518,6 +518,43 @@ input,select,textarea{font-size:16px!important;}
   #main .vuka-id-card .vuka-id-qr-paper{width:84px!important;height:84px!important;min-width:84px!important;max-width:84px!important;}
   #main .vuka-id-card .vuka-id-name{font-size:19px!important;}
 }
+
+/* VUKA 1.0.22: simplify official ID into a stable flat identity panel. No decorative card silhouette or wave. */
+.vuka-id-card,
+#main .vuka-id-card,
+.modal-body .vuka-id-card,
+.id-proof-card .vuka-id-card {
+  position:relative!important; isolation:isolate!important;
+  display:block!important; width:100%!important; max-width:100%!important;
+  min-height:0!important; height:auto!important; overflow:visible!important;
+  box-sizing:border-box!important; margin:12px 0 0!important;
+  padding:16px!important; border:0!important; border-radius:0!important;
+  background:#0A192F!important; color:#FFFFFF!important;
+  box-shadow:none!important;
+}
+.vuka-id-card .vuka-id-wave{display:none!important;}
+.vuka-id-card .vuka-id-card-top{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;min-height:36px!important;}
+.vuka-id-card .vuka-id-chip{width:34px!important;height:25px!important;flex:0 0 34px!important;border-radius:4px!important;}
+.vuka-id-card .vuka-id-brand{display:flex!important;align-items:center!important;gap:8px!important;}
+.vuka-id-card .vuka-id-brand img{display:block!important;width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;max-width:36px!important;max-height:36px!important;object-fit:contain!important;flex:0 0 36px!important;}
+.vuka-id-card .vuka-id-card-main{display:grid!important;grid-template-columns:minmax(0,1fr) 88px!important;align-items:end!important;gap:10px!important;padding:18px 0 14px!important;}
+.vuka-id-card .vuka-id-card-info{min-width:0!important;}
+.vuka-id-card .vuka-id-name{font-size:clamp(17px,4vw,23px)!important;line-height:1.15!important;overflow-wrap:anywhere!important;}
+.vuka-id-card .vuka-id-meta{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important;margin-top:13px!important;padding-top:11px!important;}
+.vuka-id-card .vuka-id-meta-item{min-width:0!important;}
+.vuka-id-card .vuka-id-meta-item strong{overflow-wrap:anywhere!important;}
+.vuka-id-card .vuka-id-qr-panel{width:88px!important;min-width:88px!important;display:flex!important;align-items:center!important;justify-self:end!important;}
+.vuka-id-card .vuka-id-qr-paper{width:84px!important;height:84px!important;min-width:84px!important;max-width:84px!important;padding:5px!important;border-radius:0!important;background:#fff!important;}
+.vuka-id-card .vuka-id-qr-paper .qr-grid{width:100%!important;height:100%!important;}
+.vuka-id-card .vuka-id-card-footer{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;padding-top:10px!important;border-top:1px solid rgba(255,255,255,.2)!important;}
+.vuka-id-card .vuka-id-card-footer .status{white-space:nowrap!important;color:#5FE0A4!important;}
+@media(max-width:360px){
+ .vuka-id-card,#main .vuka-id-card,.modal-body .vuka-id-card{padding:12px!important;}
+ .vuka-id-card .vuka-id-card-main{grid-template-columns:minmax(0,1fr) 76px!important;gap:7px!important;}
+ .vuka-id-card .vuka-id-qr-panel{width:76px!important;min-width:76px!important;}
+ .vuka-id-card .vuka-id-qr-paper{width:72px!important;height:72px!important;min-width:72px!important;max-width:72px!important;}
+ .vuka-id-card .vuka-id-meta{grid-template-columns:1fr!important;}
+}
 </style>
 </head>
 <body>
@@ -1766,8 +1803,7 @@ input,select,textarea{font-size:16px!important;}
     const d=driver||{};
     const verified=d.verification_status==='active';
     const qr=qrMarkup(d.driver_id);
-    return `<div class="vuka-id-card" aria-label="VUKA official driver identification card">
-      <svg class="vuka-id-wave" viewBox="0 0 640 390" preserveAspectRatio="none" aria-hidden="true"><path d="M-30 255 C72 55 110 34 170 78 S225 270 288 202 S354 70 410 115 S475 278 540 195 S610 28 680 95"/><path d="M-30 278 C72 78 110 57 170 101 S225 293 288 225 S354 93 410 138 S475 301 540 218 S610 51 680 118" opacity=".34"/></svg>
+    return `<div class="vuka-id-card" aria-label="VUKA official driver identification details">
       <div class="vuka-id-card-top">
         <div class="vuka-id-chip" aria-label="Secure chip"></div>
         <div class="vuka-id-brand"><div class="vuka-id-brand-copy"><strong>VUKA</strong><span>NAIROBI · KENYA</span></div><img src="${vukaLogoSource('driver')}" alt="VUKA Driver logo" width="36" height="36" style="width:36px;height:36px;object-fit:contain"></div>
